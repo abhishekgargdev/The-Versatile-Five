@@ -1,0 +1,138 @@
+{
+  "success": {
+    "login_successful": "تم تسجيل الدخول بنجاح",
+    "register_successful": "تم تسجيل المستخدم بنجاح",
+    "password_changed": "تم تغيير كلمة المرور بنجاح",
+    "token_refreshed": "تم تجديد الرمز بنجاح",
+    "social_login_successful": "تم تسجيل الدخول الاجتماعي بنجاح",
+    "profile_retrieved": "تم استرجاع الملف الشخصي بنجاح",
+    "profile_updated": "تم تحديث الملف الشخصي بنجاح",
+    "extended_profile_updated": "تم تحديث الملف الشخصي الموسع بنجاح",
+    "stats_retrieved": "تم استرجاع إحصائيات المستخدم بنجاح",
+    "game_created": "تم إنشاء اللعبة بنجاح",
+    "game_joined": "انضممت إلى اللعبة بنجاح",
+    "game_action_processed": "تمت معالجة إجراء اللعبة بنجاح",
+    "daily_reward_claimed": "تم المطالبة بالمكافأة اليومية بنجاح",
+    "account_deleted": "تم حذف الحساب بنجاح",
+    "operation_successful": "تمت العملية بنجاح",
+    "resource_created": "تم إنشاء المورد بنجاح",
+    "operation_completed": "تمت العملية بنجاح",
+    "already_in_game": "أنت بالفعل في هذه اللعبة الرهانية"
+  },
+  "error": {
+    "auth": {
+      "invalid_credentials": "بريد إلكتروني أو كلمة مرور غير صالحة",
+      "account_disabled": "تم تعطيل الحساب",
+      "token_expired": "انتهت صلاحية رمز الوصول",
+      "token_invalid": "رمز غير صالح أو غير صحيح",
+      "token_missing": "مطلوب رمز المصادقة",
+      "refresh_token_expired": "انتهت صلاحية رمز التحديث",
+      "refresh_token_invalid": "رمز تحديث غير صالح",
+      "account_locked": "الحساب مقفل مؤقتاً بسبب محاولات فاشلة متعددة",
+      "email_not_verified": "عنوان البريد الإلكتروني غير مؤكد",
+      "insufficient_permissions": "صلاحيات غير كافية لتنفيذ هذا الإجراء",
+      "current_password_invalid": "كلمة المرور الحالية غير صحيحة",
+      "same_password": "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية",
+      "no_password_set": "يستخدم هذا الحساب تسجيل الدخول الاجتماعي ولا يحتوي على كلمة مرور",
+      "current_password_required": "مطلوب كلمة المرور الحالية لتعيين كلمة مرور جديدة"
+    },
+    "user": {
+      "email_already_exists": "يوجد حساب بالفعل مع هذا البريد الإلكتروني",
+      "username_already_exists": "اسم المستخدم هذا مستخدم بالفعل",
+      "user_not_found": "المستخدم غير موجود",
+      "account_deleted": "تم حذف الحساب. يرجى الاتصال بالدعم للمساعدة.",
+      "invalid_email_format": "تنسيق البريد الإلكتروني غير صالح",
+      "weak_password": "كلمة المرور لا تستوفي متطلبات الأمان",
+      "invalid_username": "يحتوي اسم المستخدم على أحرف غير صالحة أو قصير جداً أو طويل جداً",
+      "profile_update_failed": "فشل في تحديث ملف المستخدم الشخصي",
+      "daily_reward_already_claimed": "تم المطالبة بالمكافأة اليومية بالفعل اليوم",
+      "insufficient_coins": "عملات غير كافية لهذا الإجراء",
+      "account_already_deleted": "تم حذف الحساب بالفعل",
+      "account_deletion_failed": "فشل في حذف الحساب",
+      "user_stats_not_found": "إحصائيات المستخدم غير موجودة"
+    },
+    "game": {
+      "game_not_found": "اللعبة غير موجودة",
+      "game_full": "اللعبة ممتلئة ولا يمكنها قبول لاعبين إضافيين",
+      "game_already_started": "بدأت اللعبة بالفعل",
+      "game_not_started": "لم تبدأ اللعبة بعد",
+      "not_player_turn": "ليس دورك",
+      "invalid_game_action": "إجراء لعبة غير صالح",
+      "invalid_card": "بطاقة غير صالحة أو ليست في اليد",
+      "game_creation_failed": "فشل في إنشاء اللعبة",
+      "player_not_in_game": "اللاعب ليس جزءاً من هذه اللعبة",
+      "game_ended": "انتهت اللعبة بالفعل",
+      "insufficient_players": "لا يوجد لاعبون كافون لبدء اللعبة",
+      "invalid_card_combination": "مجموعة بطاقات غير صالحة",
+      "turn_timeout": "انتهت مهلة الدور",
+      "game_password_required": "مطلوب كلمة المرور للانضمام إلى هذه اللعبة الخاصة",
+      "incorrect_game_password": "كلمة مرور اللعبة غير صحيحة",
+      "game_id_required": "معرف اللعبة مطلوب",
+      "invalid_game_state": "حالة اللعبة غير صالحة",
+      "deck_empty": "لا توجد المزيد من البطاقات في Deck",
+      "card_required": "البطاقة مطلوبة لإجراء الرفض",
+      "declaration_required": "الإعلان مطلوب لإجراء الإعلان",
+      "insufficient_bet_coins": "عملات غير كافية للانضمام إلى هذه اللعبة الرهانية"
+    },
+    "websocket": {
+      "connection_failed": "فشل اتصال WebSocket",
+      "invalid_message_format": "تنسيق رسالة WebSocket غير صالح",
+      "connection_not_found": "اتصال WebSocket غير موجود",
+      "message_send_failed": "فشل في إرسال رسالة WebSocket",
+      "unauthorized_connection": "اتصال WebSocket غير مصرح به",
+      "connection_limit_exceeded": "تجاوزت الحد الأقصى لاتصالات WebSocket"
+    },
+    "validation": {
+      "validation_failed": "فشل التحقق",
+      "required_field_missing": "الحقل المطلوب مفقود",
+      "invalid_data_type": "نوع البيانات غير صالح",
+      "value_out_of_range": "القيمة خارج النطاق المقبول",
+      "invalid_format": "تنسيق غير صالح",
+      "field_too_long": "قيمة الحقل تتجاوز الحد الأقصى للطول",
+      "field_too_short": "قيمة الحقل أقل من الحد الأدنى للطول",
+      "invalid_enum_value": "قيمة التعداد غير صالحة"
+    },
+    "database": {
+      "item_not_found": "العنصر غير موجود في قاعدة البيانات",
+      "duplicate_key": "انتهاك المفتاح المكرر",
+      "connection_failed": "فشل الاتصال بقاعدة البيانات",
+      "transaction_failed": "فشل معاملة قاعدة البيانات",
+      "query_timeout": "انتهت مهلة استعلام قاعدة البيانات",
+      "operation_failed": "فشلت عملية قاعدة البيانات",
+      "concurrent_modification": "تم اكتشاف تعديل متزامن"
+    },
+    "rate_limit": {
+      "too_many_requests": "طلبات كثيرة جداً، يرجى المحاولة مرة أخرى لاحقاً",
+      "login_attempts_exceeded": "محاولات تسجيل دخول كثيرة جداً، يرجى المحاولة مرة أخرى لاحقاً",
+      "registration_attempts_exceeded": "محاولات تسجيل كثيرة جداً، يرجى المحاولة مرة أخرى لاحقاً",
+      "game_creation_limit_exceeded": "تجاوزت حد إنشاء الألعاب، يرجى الانتظار قبل إنشاء لعبة أخرى",
+      "account_deletion_limit_exceeded": "تجاوزت حد حذف الحساب، يرجى المحاولة مرة أخرى لاحقاً"
+    },
+    "system": {
+      "internal_server_error": "خطأ في الخادم الداخلي",
+      "service_unavailable": "الخدمة غير متاحة مؤقتاً",
+      "configuration_error": "خطأ في تكوين الخادم",
+      "external_service_error": "خطأ في الخدمة الخارجية",
+      "timeout": "انتهت مهلة الطلب",
+      "maintenance_mode": "النظام قيد الصيانة"
+    },
+    "social": {
+      "invalid_provider": "موفر تسجيل الدخول الاجتماعي غير صالح",
+      "provider_token_invalid": "رمز المزود غير صالح",
+      "provider_api_error": "خطأ في واجهة برمجة التطبيقات للمزود الاجتماعي",
+      "account_linking_failed": "فشل في ربط الحساب الاجتماعي",
+      "session_expired": "انتهت صلاحية تذكرة جلسة PlayFab. يرجى تسجيل الدخول مرة أخرى.",
+      "email_missing": "البريد الإلكتروني غير موجود. تأكد من أن حساب PlayFab الخاص بك يحتوي على بريد إلكتروني مرفق."
+    },
+    "generic": {
+      "invalid_json": "JSON غير صالح في نص الطلب",
+      "unauthorized": "غير مصرح",
+      "forbidden": "محظور",
+      "not_found": "المورد غير موجود",
+      "bad_request": "طلب سيء",
+      "operation_failed": "فشلت العملية",
+      "internal_server_error": "خطأ في الخادم الداخلي"
+    }
+  }
+}
+

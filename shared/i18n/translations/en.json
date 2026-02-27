@@ -1,0 +1,138 @@
+{
+  "success": {
+    "login_successful": "Login successful",
+    "register_successful": "User registered successfully",
+    "password_changed": "Password changed successfully",
+    "token_refreshed": "Token refreshed successfully",
+    "social_login_successful": "Social login successful",
+    "profile_retrieved": "Profile retrieved successfully",
+    "profile_updated": "Profile updated successfully",
+    "extended_profile_updated": "Extended profile updated successfully",
+    "stats_retrieved": "User statistics retrieved successfully",
+    "game_created": "Game created successfully",
+    "game_joined": "Successfully joined game",
+    "game_action_processed": "Game action processed successfully",
+    "daily_reward_claimed": "Daily reward claimed successfully",
+    "account_deleted": "Account deleted successfully",
+    "operation_successful": "Operation completed successfully",
+    "resource_created": "Resource created successfully",
+    "operation_completed": "Operation completed successfully",
+    "already_in_game": "You are already in this game"
+  },
+  "error": {
+    "auth": {
+      "invalid_credentials": "Invalid email or password",
+      "account_disabled": "Account has been disabled",
+      "token_expired": "Access token has expired",
+      "token_invalid": "Invalid or malformed token",
+      "token_missing": "Authentication token is required",
+      "refresh_token_expired": "Refresh token has expired",
+      "refresh_token_invalid": "Invalid refresh token",
+      "account_locked": "Account is temporarily locked due to multiple failed attempts",
+      "email_not_verified": "Email address is not verified",
+      "insufficient_permissions": "Insufficient permissions to perform this action",
+      "current_password_invalid": "Current password is incorrect",
+      "same_password": "New password must be different from the current password",
+      "no_password_set": "This account uses social login and does not have a password",
+      "current_password_required": "Current password is required to set a new password"
+    },
+    "user": {
+      "email_already_exists": "An account with this email already exists",
+      "username_already_exists": "This username is already taken",
+      "user_not_found": "User not found",
+      "account_deleted": "Account has been deleted. Please contact support for assistance.",
+      "invalid_email_format": "Invalid email format",
+      "weak_password": "Password does not meet security requirements",
+      "invalid_username": "Username contains invalid characters or is too short/long",
+      "profile_update_failed": "Failed to update user profile",
+      "daily_reward_already_claimed": "Daily reward has already been claimed today",
+      "insufficient_coins": "Insufficient coins for this operation",
+      "account_already_deleted": "Account has already been deleted",
+      "account_deletion_failed": "Failed to delete account",
+      "user_stats_not_found": "User statistics not found"
+    },
+    "game": {
+      "game_not_found": "Game not found",
+      "game_full": "Game is full and cannot accept more players",
+      "game_already_started": "Game has already started",
+      "game_not_started": "Game has not started yet",
+      "not_player_turn": "It is not your turn",
+      "invalid_game_action": "Invalid game action",
+      "invalid_card": "Invalid card or card not in hand",
+      "game_creation_failed": "Failed to create game",
+      "player_not_in_game": "Player is not part of this game",
+      "game_ended": "Game has already ended",
+      "insufficient_players": "Not enough players to start the game",
+      "invalid_card_combination": "Invalid card combination",
+      "turn_timeout": "Turn timeout exceeded",
+      "game_password_required": "Password required to join this private game",
+      "incorrect_game_password": "Incorrect game password",
+      "game_id_required": "Game ID is required",
+      "insufficient_bet_coins": "Insufficient coins to join this bet game",
+      "invalid_game_state": "Invalid game state",
+      "deck_empty": "No more cards in deck",
+      "card_required": "Card is required for discard action",
+      "declaration_required": "Declaration is required for declare action"
+    },
+    "websocket": {
+      "connection_failed": "WebSocket connection failed",
+      "invalid_message_format": "Invalid WebSocket message format",
+      "connection_not_found": "WebSocket connection not found",
+      "message_send_failed": "Failed to send WebSocket message",
+      "unauthorized_connection": "Unauthorized WebSocket connection",
+      "connection_limit_exceeded": "Maximum WebSocket connections exceeded"
+    },
+    "validation": {
+      "validation_failed": "Validation failed",
+      "required_field_missing": "Required field is missing",
+      "invalid_data_type": "Invalid data type",
+      "value_out_of_range": "Value is out of acceptable range",
+      "invalid_format": "Invalid format",
+      "field_too_long": "Field value exceeds maximum length",
+      "field_too_short": "Field value is below minimum length",
+      "invalid_enum_value": "Invalid enum value"
+    },
+    "database": {
+      "item_not_found": "Item not found in database",
+      "duplicate_key": "Duplicate key violation",
+      "connection_failed": "Database connection failed",
+      "transaction_failed": "Database transaction failed",
+      "query_timeout": "Database query timeout",
+      "operation_failed": "Database operation failed",
+      "concurrent_modification": "Concurrent modification detected"
+    },
+    "rate_limit": {
+      "too_many_requests": "Too many requests, please try again later",
+      "login_attempts_exceeded": "Too many login attempts, please try again later",
+      "registration_attempts_exceeded": "Too many registration attempts, please try again later",
+      "game_creation_limit_exceeded": "Game creation limit exceeded, please wait before creating another game",
+      "account_deletion_limit_exceeded": "Account deletion limit exceeded, please try again later"
+    },
+    "system": {
+      "internal_server_error": "Internal server error",
+      "service_unavailable": "Service temporarily unavailable",
+      "configuration_error": "Server configuration error",
+      "external_service_error": "External service error",
+      "timeout": "Request timeout",
+      "maintenance_mode": "System is under maintenance"
+    },
+    "social": {
+      "invalid_provider": "Invalid social login provider",
+      "provider_token_invalid": "Invalid provider token",
+      "provider_api_error": "Social provider API error",
+      "account_linking_failed": "Failed to link social account",
+      "session_expired": "PlayFab session ticket has expired. Please log in again.",
+      "email_missing": "Email not found. Ensure your PlayFab account has an email attached."
+    },
+    "generic": {
+      "invalid_json": "Invalid JSON in request body",
+      "unauthorized": "Unauthorized",
+      "forbidden": "Forbidden",
+      "not_found": "Resource not found",
+      "bad_request": "Bad request",
+      "operation_failed": "Operation failed",
+      "internal_server_error": "Internal server error"
+    }
+  }
+}
+

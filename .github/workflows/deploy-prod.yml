@@ -1,0 +1,44 @@
+name: Deploy to AWS Prod
+
+on:
+  push:
+    branches:
+      - prod  # Deploys to prod when pushing to prod branch
+  workflow_dispatch:
+
+jobs:
+  deploy-prod:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run tests
+        run: npm test
+        continue-on-error: false
+      
+      - name: Deploy to AWS Prod
+        run: npm run deploy:prod
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+      
+      - name: Deployment Summary
+        run: |
+          echo "✅ Deployment to PROD completed successfully from prod branch!"
+          echo "📦 Service: cinq-backend"
+          echo "🌍 Region: us-east-1"
+          echo "🏷️ Stage: prod"

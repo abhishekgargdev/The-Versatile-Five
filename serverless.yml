@@ -1,0 +1,458 @@
+service: cinq-backend
+useDotenv: true 
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ${opt:region, 'us-east-1'}
+  stage: ${opt:stage, 'dev'}
+  timeout: 30
+  memorySize: 512
+  environment:
+    STAGE: ${self:provider.stage}
+    JWT_SECRET: ${env:JWT_SECRET}
+    JWT_REFRESH_SECRET: ${env:JWT_REFRESH_SECRET}
+    USERS_TABLE: ${self:service}-users-${self:provider.stage}
+    GAMES_TABLE: ${self:service}-games-${self:provider.stage}
+    GAME_SESSIONS_TABLE: ${self:service}-game-sessions-${self:provider.stage}
+    USER_STATS_TABLE: ${self:service}-user-stats-${self:provider.stage}
+    DAILY_REWARDS_TABLE: ${self:service}-daily-rewards-${self:provider.stage}
+    PLAYFAB_TITLE_ID: ${env:PLAYFAB_TITLE_ID}
+    PLAYFAB_SECRET_KEY: ${env:PLAYFAB_SECRET_KEY}
+    RATE_LIMITS_TABLE: ${self:service}-rate-limits-${self:provider.stage}
+    # WEBSOCKET_ENDPOINT: ${self:custom.websocketApiEndpoint}
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - dynamodb:Query
+        - dynamodb:Scan
+        - dynamodb:GetItem
+        - dynamodb:PutItem
+        - dynamodb:UpdateItem
+        - dynamodb:DeleteItem
+        - dynamodb:BatchGetItem
+        - dynamodb:BatchWriteItem
+      Resource:
+        - "*"
+    # - Effect: Allow
+    #   Action:
+    #     - execute-api:ManageConnections
+    #   Resource:
+    #     - "arn:aws:execute-api:${aws:region}:${aws:accountId}:*"
+
+custom:
+  serverless-offline:
+    httpPort: ${env:PORT, 3000}
+    lambdaPort: 3002
+    websocketPort: 3001
+  # websocketApiEndpoint: 
+  #   Fn::Join:
+  #     - ''
+  #     - - 'wss://'
+  #       - Ref: WebsocketsApi
+  #       - '.execute-api.'
+  #       - ${aws:region}
+  #       - '.amazonaws.com/'
+  #       - ${self:provider.stage}
+
+functions:
+  # Auth Functions
+  register:
+    handler: functions/auth/register.handler
+    events:
+      - http:
+          path: auth/register
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  login:
+    handler: functions/auth/login.handler
+    events:
+      - http:
+          path: auth/login
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  refreshToken:
+    handler: functions/auth/refreshToken.handler
+    events:
+      - http:
+          path: auth/refresh
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  socialLogin:
+    handler: functions/auth/socialLogin.handler
+    events:
+      - http:
+          path: auth/social
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+  
+  guestRegister:
+    handler: functions/auth/guestRegister.handler
+    events:
+      - http:
+          path: auth/guest/register
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+
+  changePassword:
+    handler: functions/auth/changePassword.handler
+    events:
+      - http:
+          path: auth/change-password
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  # User Functions
+  getProfile:
+    handler: functions/user/getProfile.handler
+    events:
+      - http:
+          path: user/profile
+          method: get
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  updateProfile:
+    handler: functions/user/updateProfile.handler
+    events:
+      - http:
+          path: user/profile
+          method: put
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  updateExtendedProfile:
+    handler: functions/user/updateExtendedProfile.handler
+    events:
+      - http:
+          path: user/extended-profile
+          method: put
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - SessionTicket
+              - X-Session-Ticket
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  deleteAccount:
+    handler: functions/user/deleteAccount.handler
+    events:
+      - http:
+          path: user/account
+          method: delete
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+              
+  getUserStats:
+    handler: functions/user/getUserStats.handler
+    events:
+      - http:
+          path: user/stats
+          method: get
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  dailyReward:
+    handler: functions/user/dailyReward.handler
+    events:
+      - http:
+          path: user/daily-reward
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  # Game Functions
+  createGame:
+    handler: functions/game/createGame.handler
+    events:
+      - http:
+          path: game/create
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  joinGame:
+    handler: functions/game/joinGame.handler
+    events:
+      - http:
+          path: game/join
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  gameLogic:
+    handler: functions/game/gameLogic.handler
+    events:
+      - http:
+          path: game/action
+          method: post
+          cors:
+            origin: '*'
+            headers:
+              - Content-Type
+              - X-Amz-Date
+              - Authorization
+              - X-Api-Key
+              - X-Amz-Security-Token
+              - X-Amz-User-Agent
+
+  # WebSocket Functions
+  # websocketConnect:
+  #   handler: functions/websocket/connect.handler
+  #   events:
+  #     - websocket:
+  #         route: $connect
+
+  # websocketDisconnect:
+  #   handler: functions/websocket/disconnect.handler
+  #   events:
+  #     - websocket:
+  #         route: $disconnect
+
+  # websocketMessage:
+  #   handler: functions/websocket/message.handler
+  #   events:
+  #     - websocket:
+  #         route: $default
+
+resources:
+  Resources:
+    # Users Table
+    UsersTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.USERS_TABLE}
+        AttributeDefinitions:
+          - AttributeName: userId
+            AttributeType: S
+          - AttributeName: email
+            AttributeType: S
+          - AttributeName: username
+            AttributeType: S
+        KeySchema:
+          - AttributeName: userId
+            KeyType: HASH
+        GlobalSecondaryIndexes:
+          - IndexName: EmailIndex
+            KeySchema:
+              - AttributeName: email
+                KeyType: HASH
+            Projection:
+              ProjectionType: ALL
+          - IndexName: UsernameIndex
+            KeySchema:
+              - AttributeName: username
+                KeyType: HASH
+            Projection:
+              ProjectionType: ALL
+        BillingMode: PAY_PER_REQUEST
+
+    # Games Table
+    GamesTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.GAMES_TABLE}
+        AttributeDefinitions:
+          - AttributeName: gameId
+            AttributeType: S
+          - AttributeName: status
+            AttributeType: S
+        KeySchema:
+          - AttributeName: gameId
+            KeyType: HASH
+        GlobalSecondaryIndexes:
+          - IndexName: StatusIndex
+            KeySchema:
+              - AttributeName: status
+                KeyType: HASH
+            Projection:
+              ProjectionType: ALL
+        BillingMode: PAY_PER_REQUEST
+
+    # Game Sessions Table
+    GameSessionsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.GAME_SESSIONS_TABLE}
+        AttributeDefinitions:
+          - AttributeName: connectionId
+            AttributeType: S
+          - AttributeName: gameId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: connectionId
+            KeyType: HASH
+        GlobalSecondaryIndexes:
+          - IndexName: GameIdIndex
+            KeySchema:
+              - AttributeName: gameId
+                KeyType: HASH
+            Projection:
+              ProjectionType: ALL
+        BillingMode: PAY_PER_REQUEST
+
+    # User Stats Table
+    UserStatsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.USER_STATS_TABLE}
+        AttributeDefinitions:
+          - AttributeName: userId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: userId
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+
+    # Daily Rewards Table
+    DailyRewardsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.DAILY_REWARDS_TABLE}
+        AttributeDefinitions:
+          - AttributeName: userId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: userId
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+
+    # Rate Limits Table
+    RateLimitsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:service}-rate-limits-${self:provider.stage}
+        AttributeDefinitions:
+          - AttributeName: key
+            AttributeType: S
+        KeySchema:
+          - AttributeName: key
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+
+plugins:
+  - serverless-dotenv-plugin
+  - serverless-offline 
